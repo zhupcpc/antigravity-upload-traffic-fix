@@ -1,0 +1,15 @@
+# Profile Enhancement Merge Template for Clash Verge / Mihomo
+# 开启 TLS/HTTP 域名嗅探，防止客户端绕过 Fake-IP 直接连真实 IP 跳过域名规则
+
+profile:
+  store-selected: true
+
+sniffer:
+  enable: true
+  override-destination: true
+  sniff:
+    TLS:
+      ports: [443, 8443]
+    HTTP:
+      ports: [80, 8080-8880]
+      override-destination: true

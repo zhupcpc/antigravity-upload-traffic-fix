@@ -1,0 +1,7 @@
+# Clash Verge 订阅前置规则示例（放在 rules 最顶部）
+# 拦截 Google Clearcut 遥测日志域名，避免异常重传死循环烧流量
+
+prepend:
+  - DOMAIN,play.googleapis.com,REJECT
+append: []
+delete: []
