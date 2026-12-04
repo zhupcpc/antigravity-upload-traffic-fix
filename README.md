@@ -85,6 +85,11 @@ prepend-rules:
 1. 重载 Clash 配置（或重启 Clash 客户端）。
 2. 进入 Clash **「连接（Connections）」** 页面，点击 **「关闭全部（Close All）」**，强制断开正在狂传的旧长连接，让新规则立即接管。
 
+#### ④ FlClash 特别说明（实测避坑）
+FlClash（如 `v0.9.4`）的图形设置面板里**没有直接提供 `sniffer` 开关**，且部分机场订阅自带 `DOMAIN-SUFFIX,play.googleapis.com,Google` 放行规则，导致最终生成的 `config.yaml` 默认 `sniffer.enable: false` 并直接放行遥测流量。推荐二选一处理：
+- **方法 A（推荐，更新订阅不丢失）**：在 FlClash **「脚本（Scripts）」** 中新建并启用脚本，直接贴入 [`clash/flclash-script.js`](clash/flclash-script.js)。
+- **方法 B（直接改当前订阅文件）**：在 `~/Library/Application Support/com.follow.clash/profiles/<你的订阅ID>.yaml` 中加入 `sniffer:` 配置段，并在 `rules:` 最顶部插入 `- DOMAIN,play.googleapis.com,REJECT` 与 `- DOMAIN-SUFFIX,play.googleapis.com,REJECT`，随后重启 FlClash 并在「连接」页面点「关闭全部」。
+
 ---
 
 ### 第 2 层：macOS 系统级兜底（换代理软件也能防）
@@ -120,9 +125,10 @@ python3 scripts/check_upload_5s.py
 
 | 指标 | 修复前（未开 `sniffer`） | 修复后（`sniffer` + `REJECT`） |
 | :--- | ---: | ---: |
-| `agy` 5 秒上传增量 | **`+3,566.6 KB`** (~713 KB/s) | **`+4.4 KB`** (~0.9 KB/s) |
-| 代理核心 5 秒上传增量 | **`+3,580.3 KB`** | **`+15.8 KB`** |
-| **降幅** | — | **99.9%** |
+| `agy` 5 秒上传增量（Clash Verge） | **`+3,566.6 KB`** (~713 KB/s) | **`+4.4 KB`** (~0.9 KB/s) |
+| `agy` 5 秒上传增量（FlClash） | **`+909.0 KB`** (~181.8 KB/s) | **`+1.7 KB`** (~0.3 KB/s) |
+| 代理核心 5 秒上传增量 | **`+3,580.3 KB`** | **`+15.8 KB`**（FlClashCore 降至 ~0） |
+| **降幅** | — | **99.8% ~ 99.9%** |
 
 ---
 
